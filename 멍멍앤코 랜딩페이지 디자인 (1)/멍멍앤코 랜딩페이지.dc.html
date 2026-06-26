@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="./image-slot.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; padding: 0; font-family: 'Noto Sans KR', sans-serif; background: #faf7f2; color: #252320; overflow-x: hidden; }
+    img { display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: 'Noto Sans KR', sans-serif; cursor: pointer; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (max-width: 860px) {
+      .hero-grid { flex-direction: column !important; padding-top: 96px !important; gap: 40px !important; padding-left: 24px !important; padding-right: 24px !important; }
+      .hero-title-text { font-size: 52px !important; }
+      .hero-right { max-width: 100% !important; }
+      .grid-2 { grid-template-columns: 1fr !important; gap: 20px !important; }
+      .grid-3 { grid-template-columns: 1fr !important; gap: 16px !important; }
+      .purchase-row { flex-direction: column !important; }
+      .footer-row { flex-direction: column !important; gap: 40px !important; }
+      .nav-links { display: none !important; }
+      .section-pad { padding-left: 24px !important; padding-right: 24px !important; }
+      .stats-row { gap: 20px !important; }
+    }
+  </style>
+</helmet>
+
+<!-- ─── NAV ─── -->
+<nav style="{{ navStyle }}">
+  <img src="uploads/로고_final.png" alt="멍멍앤코" style="height:40px;width:auto">
+  <div class="nav-links" style="display:flex;gap:28px;align-items:center">
+    <a href="#story" style="font-size:12px;letter-spacing:.1em;color:rgba(37,35,32,.5);font-weight:500;transition:color .2s">브랜드</a>
+    <a href="#product" style="font-size:12px;letter-spacing:.1em;color:rgba(37,35,32,.5);font-weight:500">제품</a>
+    <a href="#purchase" style="font-size:12px;letter-spacing:.1em;color:rgba(37,35,32,.5);font-weight:500">구매</a>
+    <a href="#purchase" style="font-size:12px;letter-spacing:.1em;background:#f0a030;color:#fff;padding:10px 24px;font-weight:700;border-radius:4px">구매하기</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section style="min-height:100vh;background:#faf7f2;position:relative;overflow:hidden">
+  <!-- warm right panel -->
+  <div style="position:absolute;right:0;top:0;bottom:0;width:44%;background:#f2ebe0;pointer-events:none"></div>
+
+  <div class="hero-grid" style="display:flex;align-items:center;gap:64px;max-width:1240px;margin:0 auto;padding:140px 60px 80px;position:relative">
+
+    <!-- Left: copy -->
+    <div style="flex:1;min-width:0">
+      <div style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(240,160,48,.35);padding:6px 14px;border-radius:100px;margin-bottom:36px;animation:fadeUp .5s ease both">
+        <span style="width:5px;height:5px;border-radius:50%;background:#f0a030;flex-shrink:0;display:inline-block"></span>
+        <span style="font-size:10px;letter-spacing:.2em;color:#f0a030;font-weight:700">LIMITED COLLABORATION</span>
+      </div>
+
+      <div style="animation:fadeUp .6s .06s ease both;margin-bottom:10px">
+        <span class="hero-title-text" style="font-family:'Noto Sans KR',sans-serif;font-size:68px;font-weight:700;color:#252320;line-height:1.05;letter-spacing:-.02em;display:block">멍멍앤코</span>
+        <div style="width:100%;height:1px;background:rgba(37,35,32,.14);margin:14px 0 12px"></div>
+        <span style="font-size:18px;font-weight:300;color:rgba(37,35,32,.55);letter-spacing:.16em;display:block">Mung Mung &amp; co.</span>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;margin:28px 0 6px;animation:fadeUp .6s .12s ease both">
+        <div style="width:24px;height:1px;background:#f0a030"></div>
+        <span style="font-size:11px;letter-spacing:.2em;color:#f0a030;font-weight:700">× ELEMENT X</span>
+      </div>
+      <p style="font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:rgba(37,35,32,.4);margin:0 0 28px;animation:fadeUp .6s .16s ease both">Mirakle Soap</p>
+
+      <p style="font-size:14px;line-height:2;color:rgba(37,35,32,.6);max-width:400px;margin:0 0 44px;font-weight:300;animation:fadeUp .6s .2s ease both">강아지와 함께하는 모든 날을 특별하게.<br>100% 천연 성분으로 정성껏 만든<br>수제 천연 비누입니다.</p>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .6s .24s ease both">
+        <a href="#purchase" style="background:#f0a030;color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em;padding:15px 36px;display:inline-block;border-radius:4px">지금 구매하기</a>
+        <a href="#product" style="border:1.5px solid rgba(37,35,32,.2);color:#252320;font-size:13px;letter-spacing:.06em;padding:15px 24px;display:inline-block;font-weight:400;border-radius:4px">제품 자세히 보기</a>
+      </div>
+
+      <div class="stats-row" style="display:flex;gap:36px;margin-top:52px;animation:fadeUp .6s .3s ease both;flex-wrap:wrap">
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#252320">100%</div>
+          <div style="font-size:11px;color:rgba(37,35,32,.42);margin-top:3px;font-weight:300;letter-spacing:.04em">천연 성분</div>
+        </div>
+        <div style="width:1px;background:rgba(37,35,32,.1)"></div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#252320">No</div>
+          <div style="font-size:11px;color:rgba(37,35,32,.42);margin-top:3px;font-weight:300;letter-spacing:.04em">인공 향료·방부제</div>
+        </div>
+        <div style="width:1px;background:rgba(37,35,32,.1)"></div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#f0a030">pH</div>
+          <div style="font-size:11px;color:rgba(37,35,32,.42);margin-top:3px;font-weight:300;letter-spacing:.04em">피부 최적화</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: image + product card -->
+    <div class="hero-right" style="flex:0 0 420px;max-width:420px;display:flex;flex-direction:column;gap:14px;animation:fadeUp .7s .08s ease both">
+      <image-slot id="hero-dog" placeholder="강아지 사진을 드래그해서 넣어보세요 🐾" shape="rounded" radius="20" style="width:100%;aspect-ratio:3/4;display:block"></image-slot>
+      <div style="display:flex;gap:14px">
+        <!-- Soap card -->
+        <div style="flex:1;background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 16px rgba(37,35,32,.07)">
+          <img src="uploads/ElementX.JPG" alt="Mirakle Soap" style="width:100%;border-radius:10px;aspect-ratio:1;object-fit:cover">
+          <div style="font-size:11px;font-weight:700;color:#252320;margin-top:10px;letter-spacing:.06em">MIRAKLE SOAP</div>
+          <div style="font-size:10px;color:rgba(37,35,32,.4);margin-top:3px;font-weight:300">95g · ₩28,000</div>
+        </div>
+        <!-- Slogan card -->
+        <div style="flex:1.1;background:#252320;border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="font-size:9px;letter-spacing:.2em;color:rgba(232,201,154,.55);font-weight:500">EVERY DAY IS</div>
+          <div style="font-family:'Playfair Display',serif;font-size:24px;font-style:italic;color:#e8c99a;line-height:1.15">Special</div>
+          <svg width="24" height="26" viewBox="0 0 40 40" fill="rgba(240,160,48,.55)"><ellipse cx="8" cy="12" rx="4.5" ry="5.5" transform="rotate(-20 8 12)"/><ellipse cx="17" cy="7" rx="4.5" ry="5.5"/><ellipse cx="25" cy="7" rx="4.5" ry="5.5"/><ellipse cx="34" cy="12" rx="4.5" ry="5.5" transform="rotate(20 34 12)"/><path d="M8 26Q8 37 21 38Q34 37 34 26Q34 19 21 19Q8 19 8 26Z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div style="background:#f0a030;padding:12px 0;overflow:hidden;white-space:nowrap;user-select:none">
+  <div style="display:inline-flex;animation:marquee 22s linear infinite">
+    <span style="font-size:11px;font-weight:700;letter-spacing:.16em;color:#fff;padding:0 40px">멍멍앤코 × ELEMENT X &nbsp;—&nbsp; MIRAKLE SOAP &nbsp;—&nbsp; Every Day is Special &nbsp;—&nbsp; 강아지를 위한 천연 수제비누 &nbsp;—&nbsp; LIMITED EDITION &nbsp;—&nbsp;</span>
+    <span style="font-size:11px;font-weight:700;letter-spacing:.16em;color:#fff;padding:0 40px">멍멍앤코 × ELEMENT X &nbsp;—&nbsp; MIRAKLE SOAP &nbsp;—&nbsp; Every Day is Special &nbsp;—&nbsp; 강아지를 위한 천연 수제비누 &nbsp;—&nbsp; LIMITED EDITION &nbsp;—&nbsp;</span>
+    <span style="font-size:11px;font-weight:700;letter-spacing:.16em;color:#fff;padding:0 40px">멍멍앤코 × ELEMENT X &nbsp;—&nbsp; MIRAKLE SOAP &nbsp;—&nbsp; Every Day is Special &nbsp;—&nbsp; 강아지를 위한 천연 수제비누 &nbsp;—&nbsp; LIMITED EDITION &nbsp;—&nbsp;</span>
+    <span style="font-size:11px;font-weight:700;letter-spacing:.16em;color:#fff;padding:0 40px">멍멍앤코 × ELEMENT X &nbsp;—&nbsp; MIRAKLE SOAP &nbsp;—&nbsp; Every Day is Special &nbsp;—&nbsp; 강아지를 위한 천연 수제비누 &nbsp;—&nbsp; LIMITED EDITION &nbsp;—&nbsp;</span>
+  </div>
+</div>
+
+<!-- ─── BRAND STORY ─── -->
+<section id="story" class="section-pad" style="background:#fff;padding-top:96px;padding-bottom:96px;padding-left:60px;padding-right:60px">
+  <div style="max-width:1200px;margin:0 auto">
+    <div data-reveal style="margin-bottom:64px">
+      <div style="font-size:10px;letter-spacing:.26em;color:#f0a030;font-weight:700;margin-bottom:14px">OUR STORY</div>
+      <h2 style="font-family:'Noto Sans KR',sans-serif;font-size:36px;font-weight:700;color:#252320;margin:0 0 18px;line-height:1.25">강아지와 함께하는<br><span style="color:#f0a030">특별한 매일</span></h2>
+      <p style="font-size:14px;line-height:2;color:rgba(37,35,32,.58);max-width:460px;font-weight:300;margin:0">반려견을 가족처럼 사랑하는 마음에서 시작했어요. 피부에 닿는 모든 것을 믿을 수 있어야 한다는 철학 하나로, 천연 성분만을 담은 수제 비누를 만들고 있습니다.</p>
+    </div>
+
+    <div class="grid-3" data-reveal style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px">
+      <div style="background:#faf7f2;border-radius:16px;padding:36px 28px;border:1px solid rgba(37,35,32,.06)">
+        <div style="width:48px;height:48px;border-radius:12px;background:#fff4e0;display:flex;align-items:center;justify-content:center;margin-bottom:22px">
+          <svg width="22" height="22" viewBox="0 0 40 40" fill="#f0a030"><ellipse cx="8" cy="12" rx="4.5" ry="5.5" transform="rotate(-20 8 12)"/><ellipse cx="17" cy="7" rx="4.5" ry="5.5"/><ellipse cx="25" cy="7" rx="4.5" ry="5.5"/><ellipse cx="34" cy="12" rx="4.5" ry="5.5" transform="rotate(20 34 12)"/><path d="M8 26Q8 37 21 38Q34 37 34 26Q34 19 21 19Q8 19 8 26Z"/></svg>
+        </div>
+        <div style="font-size:17px;font-weight:700;color:#252320;margin-bottom:10px">반려견 전용</div>
+        <p style="font-size:13px;line-height:1.85;color:rgba(37,35,32,.52);font-weight:300;margin:0">강아지 피부 pH에 최적화된 전용 포뮬러. 자극 없이 부드럽게 케어해요</p>
+      </div>
+      <div style="background:#faf7f2;border-radius:16px;padding:36px 28px;border:1px solid rgba(37,35,32,.06)">
+        <div style="width:48px;height:48px;border-radius:12px;background:#fff4e0;display:flex;align-items:center;justify-content:center;margin-bottom:22px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f0a030" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3-3 4.5-6 6-9s3.5-9 12-9c0 9-4.5 12-9 13.5S6 20 3 21z"/><path d="M3 21l9-9"/></svg>
+        </div>
+        <div style="font-size:17px;font-weight:700;color:#252320;margin-bottom:10px">100% 천연 성분</div>
+        <p style="font-size:13px;line-height:1.85;color:rgba(37,35,32,.52);font-weight:300;margin:0">인공 향료·방부제 無. 자연에서 온 원료만 엄선해 사용합니다</p>
+      </div>
+      <div style="background:#faf7f2;border-radius:16px;padding:36px 28px;border:1px solid rgba(37,35,32,.06)">
+        <div style="width:48px;height:48px;border-radius:12px;background:#fff4e0;display:flex;align-items:center;justify-content:center;margin-bottom:22px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f0a030" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.09 6.26L21 12l-6.91 2.74L12 21l-2.09-6.26L3 12l6.91-2.74z"/></svg>
+        </div>
+        <div style="font-size:17px;font-weight:700;color:#252320;margin-bottom:10px">정성 수제 제작</div>
+        <p style="font-size:13px;line-height:1.85;color:rgba(37,35,32,.52);font-weight:300;margin:0">소량씩 직접 손으로 만드는 핸드메이드. 하나하나 정성이 담겨 있어요</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BATH TIME LIFESTYLE ─── -->
+<section class="section-pad" style="background:#faf7f2;padding-top:96px;padding-bottom:96px;padding-left:60px;padding-right:60px">
+  <div style="max-width:1200px;margin:0 auto">
+    <div data-reveal style="text-align:center;margin-bottom:52px">
+      <div style="font-size:10px;letter-spacing:.26em;color:#f0a030;font-weight:700;margin-bottom:14px">BATH TIME</div>
+      <h2 style="font-family:'Noto Sans KR',sans-serif;font-size:32px;font-weight:700;color:#252320;margin:0">우리 아이 목욕, 이제 특별하게</h2>
+    </div>
+    <div class="grid-2" data-reveal style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch">
+      <image-slot id="bath-1" placeholder="목욕 중인 강아지 사진을 드래그하세요 🐶" shape="rounded" radius="20" style="width:100%;aspect-ratio:4/5;display:block"></image-slot>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <image-slot id="bath-2" placeholder="거품 목욕 사진을 드래그하세요 🫧" shape="rounded" radius="20" style="width:100%;flex:1;min-height:220px;display:block"></image-slot>
+        <div style="background:#252320;border-radius:20px;padding:32px;display:flex;flex-direction:column;justify-content:center;gap:10px">
+          <div style="font-size:9px;letter-spacing:.22em;color:rgba(232,201,154,.55);font-weight:500">EVERY DAY IS</div>
+          <div style="font-family:'Playfair Display',serif;font-size:30px;font-style:italic;color:#e8c99a;line-height:1.2">Special</div>
+          <p style="font-size:12px;line-height:1.8;color:rgba(232,201,154,.45);font-weight:300;margin:0">강아지와 함께하는<br>평범한 하루도 특별하니까요</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRODUCT DETAIL ─── -->
+<section id="product" class="section-pad" style="background:#fff;padding-top:96px;padding-bottom:96px;padding-left:60px;padding-right:60px">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="grid-2" data-reveal style="display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center">
+      <div>
+        <img src="uploads/ElementX.JPG" alt="Element X Mirakle Soap" style="width:100%;border-radius:20px;box-shadow:0 8px 48px rgba(37,35,32,.1)">
+      </div>
+      <div>
+        <div style="font-size:10px;letter-spacing:.26em;color:#f0a030;font-weight:700;margin-bottom:14px">PRODUCT DETAIL</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;line-height:1.1;color:#252320;margin:0 0 6px">ELEMENT X<br>MIRAKLE SOAP</h2>
+        <p style="font-size:12px;letter-spacing:.08em;color:rgba(37,35,32,.32);margin:0 0 24px;font-weight:300">멍멍앤코 × ELEMENT X &nbsp;·&nbsp; Net 95g</p>
+        <p style="font-size:14px;line-height:2;color:rgba(37,35,32,.62);margin:0 0 32px;font-weight:300">활성 숯(Activated Charcoal)의 강력한 흡착력으로 모공 속 노폐물을 정화하고, pH 균형 포뮬러로 강아지 피부를 자극 없이 케어합니다.</p>
+
+        <div style="border-top:1px solid rgba(37,35,32,.08);padding-top:24px;margin-bottom:32px">
+          <div style="font-size:10px;letter-spacing:.18em;font-weight:700;color:rgba(37,35,32,.32);margin-bottom:18px">주요 성분</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:#faf7f2;border-radius:10px">
+              <div style="width:6px;height:6px;border-radius:50%;background:#f0a030;flex-shrink:0"></div>
+              <div style="flex:1"><span style="font-size:13px;font-weight:500;color:#252320">활성 숯 (Activated Charcoal)</span><span style="font-size:11px;color:rgba(37,35,32,.42);display:block;font-weight:300;margin-top:1px">모공 정화 · 강력 탈취</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:#faf7f2;border-radius:10px">
+              <div style="width:6px;height:6px;border-radius:50%;background:#f0a030;flex-shrink:0"></div>
+              <div style="flex:1"><span style="font-size:13px;font-weight:500;color:#252320">코코넛 오일 (Coconut Oil)</span><span style="font-size:11px;color:rgba(37,35,32,.42);display:block;font-weight:300;margin-top:1px">깊은 보습 · 항균 케어</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:#faf7f2;border-radius:10px">
+              <div style="width:6px;height:6px;border-radius:50%;background:#f0a030;flex-shrink:0"></div>
+              <div style="flex:1"><span style="font-size:13px;font-weight:500;color:#252320">시어버터 (Shea Butter)</span><span style="font-size:11px;color:rgba(37,35,32,.42);display:block;font-weight:300;margin-top:1px">건성·민감 피부 진정</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:#faf7f2;border-radius:10px">
+              <div style="width:6px;height:6px;border-radius:50%;background:#f0a030;flex-shrink:0"></div>
+              <div style="flex:1"><span style="font-size:13px;font-weight:500;color:#252320">무향료 · 무방부제</span><span style="font-size:11px;color:rgba(37,35,32,.42);display:block;font-weight:300;margin-top:1px">강아지 후각 자극 최소화</span></div>
+            </div>
+          </div>
+        </div>
+        <a href="#purchase" style="background:#252320;color:#fff;font-size:12px;letter-spacing:.14em;font-weight:700;padding:15px 36px;display:inline-block;border-radius:4px">구매하러 가기 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW TO USE ─── -->
+<section class="section-pad" style="background:#faf7f2;padding-top:88px;padding-bottom:88px;padding-left:60px;padding-right:60px">
+  <div style="max-width:1100px;margin:0 auto;text-align:center" data-reveal>
+    <div style="font-size:10px;letter-spacing:.26em;color:#f0a030;font-weight:700;margin-bottom:14px">HOW TO USE</div>
+    <h2 style="font-family:'Noto Sans KR',sans-serif;font-size:30px;font-weight:700;color:#252320;margin:0 0 56px">사용 방법</h2>
+    <div style="display:flex;justify-content:center;gap:32px;flex-wrap:wrap">
+      <div style="flex:1;min-width:130px;max-width:180px">
+        <div style="width:52px;height:52px;border-radius:50%;background:#fff4e0;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#f0a030;border:2px solid rgba(240,160,48,.18)">01</div>
+        <div style="font-size:15px;font-weight:700;color:#252320;margin-bottom:8px">적시기</div>
+        <p style="font-size:12px;line-height:1.8;color:rgba(37,35,32,.5);font-weight:300;margin:0">털을 충분히 물로 적셔주세요</p>
+      </div>
+      <div style="flex:1;min-width:130px;max-width:180px">
+        <div style="width:52px;height:52px;border-radius:50%;background:#fff4e0;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#f0a030;border:2px solid rgba(240,160,48,.18)">02</div>
+        <div style="font-size:15px;font-weight:700;color:#252320;margin-bottom:8px">거품내기</div>
+        <p style="font-size:12px;line-height:1.8;color:rgba(37,35,32,.5);font-weight:300;margin:0">손에 묻혀 풍성한 거품을 내세요</p>
+      </div>
+      <div style="flex:1;min-width:130px;max-width:180px">
+        <div style="width:52px;height:52px;border-radius:50%;background:#fff4e0;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#f0a030;border:2px solid rgba(240,160,48,.18)">03</div>
+        <div style="font-size:15px;font-weight:700;color:#252320;margin-bottom:8px">마사지</div>
+        <p style="font-size:12px;line-height:1.8;color:rgba(37,35,32,.5);font-weight:300;margin:0">전신을 부드럽게 마사지해주세요</p>
+      </div>
+      <div style="flex:1;min-width:130px;max-width:180px">
+        <div style="width:52px;height:52px;border-radius:50%;background:#fff4e0;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#f0a030;border:2px solid rgba(240,160,48,.18)">04</div>
+        <div style="font-size:15px;font-weight:700;color:#252320;margin-bottom:8px">헹구기</div>
+        <p style="font-size:12px;line-height:1.8;color:rgba(37,35,32,.5);font-weight:300;margin:0">깨끗이 헹군 후 드라이해주세요</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PURCHASE ─── -->
+<section id="purchase" class="section-pad" style="background:#fff;padding-top:96px;padding-bottom:96px;padding-left:60px;padding-right:60px">
+  <div style="max-width:800px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:48px" data-reveal>
+      <div style="font-size:10px;letter-spacing:.26em;color:#f0a030;font-weight:700;margin-bottom:14px">ORDER NOW</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:#252320;margin:0 0 6px">MIRAKLE SOAP</h2>
+      <p style="font-size:12px;letter-spacing:.08em;color:rgba(37,35,32,.32);font-weight:300">멍멍앤코 × ELEMENT X — Limited Edition</p>
+    </div>
+
+    <div data-reveal style="border:1px solid rgba(37,35,32,.09);border-radius:20px;padding:44px;background:#faf7f2">
+      <div class="purchase-row" style="display:flex;gap:36px;align-items:center;margin-bottom:36px">
+        <img src="uploads/ElementX.JPG" alt="Mirakle Soap" style="width:150px;flex-shrink:0;border-radius:14px;box-shadow:0 4px 20px rgba(37,35,32,.1)">
+        <div style="flex:1">
+          <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#252320;line-height:1.2;margin-bottom:6px">ELEMENT X<br>MIRAKLE SOAP</div>
+          <div style="font-size:11px;color:rgba(37,35,32,.32);margin-bottom:20px;font-weight:300;letter-spacing:.06em">Net Wt. 95g</div>
+          <div style="font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:#f0a030;margin-bottom:4px">₩28,000</div>
+          <div style="font-size:11px;color:rgba(37,35,32,.38);font-weight:300">무료배송 · 빠른 출고</div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(37,35,32,.07);margin-bottom:28px"></div>
+
+      <div style="display:flex;align-items:center;gap:18px;margin-bottom:24px;flex-wrap:wrap">
+        <span style="font-size:12px;letter-spacing:.08em;color:rgba(37,35,32,.45);font-weight:500">수량</span>
+        <div style="display:flex;align-items:center;border:1px solid rgba(37,35,32,.14);border-radius:8px;overflow:hidden;background:#fff">
+          <button onClick="{{ decQty }}" style="width:42px;height:42px;background:transparent;border:none;color:#252320;font-size:20px;display:flex;align-items:center;justify-content:center">−</button>
+          <span style="width:44px;text-align:center;font-size:15px;color:#252320;font-weight:500;border-left:1px solid rgba(37,35,32,.09);border-right:1px solid rgba(37,35,32,.09);height:42px;display:flex;align-items:center;justify-content:center">{{ qty }}</span>
+          <button onClick="{{ incQty }}" style="width:42px;height:42px;background:transparent;border:none;color:#252320;font-size:20px;display:flex;align-items:center;justify-content:center">+</button>
+        </div>
+        <span style="font-size:20px;font-weight:700;color:#f0a030;font-family:'Playfair Display',serif">{{ totalPrice }}</span>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button onClick="{{ addToCart }}" style="flex:1;min-width:180px;background:{{ btnBg }};color:#fff;font-size:14px;font-weight:700;letter-spacing:.08em;padding:17px 28px;border:none;border-radius:10px;transition:all .3s ease">{{ btnText }}</button>
+        <button style="width:54px;height:54px;border:1px solid rgba(37,35,32,.14);background:#fff;color:#252320;font-size:18px;display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer">♡</button>
+      </div>
+    </div>
+
+    <div data-reveal style="display:flex;gap:28px;margin-top:20px;flex-wrap:wrap">
+      <div style="display:flex;gap:7px;align-items:center"><span style="color:#f0a030;font-size:11px;font-weight:700">✓</span><span style="font-size:12px;color:rgba(37,35,32,.45);font-weight:300">무료배송</span></div>
+      <div style="display:flex;gap:7px;align-items:center"><span style="color:#f0a030;font-size:11px;font-weight:700">✓</span><span style="font-size:12px;color:rgba(37,35,32,.45);font-weight:300">7일 이내 교환·환불</span></div>
+      <div style="display:flex;gap:7px;align-items:center"><span style="color:#f0a030;font-size:11px;font-weight:700">✓</span><span style="font-size:12px;color:rgba(37,35,32,.45);font-weight:300">수제 핸드메이드</span></div>
+      <div style="display:flex;gap:7px;align-items:center"><span style="color:#f0a030;font-size:11px;font-weight:700">✓</span><span style="font-size:12px;color:rgba(37,35,32,.45);font-weight:300">100% 천연 성분</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REVIEWS ─── -->
+<section id="reviews" class="section-pad" style="background:#faf7f2;padding-top:96px;padding-bottom:96px;padding-left:60px;padding-right:60px">
+  <div style="max-width:1200px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:52px" data-reveal>
+      <div style="font-size:10px;letter-spacing:.26em;color:#f0a030;font-weight:700;margin-bottom:14px">CUSTOMER REVIEWS</div>
+      <h2 style="font-family:'Noto Sans KR',sans-serif;font-size:32px;font-weight:700;color:#252320;margin:0">고객 후기</h2>
+    </div>
+    <div class="grid-3" data-reveal style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px">
+      <div style="background:#fff;border-radius:16px;padding:32px;border:1px solid rgba(37,35,32,.06)">
+        <div style="font-size:14px;color:#f0a030;margin-bottom:14px;letter-spacing:.04em">★★★★★</div>
+        <p style="font-size:13px;line-height:1.9;color:rgba(37,35,32,.62);margin:0 0 20px;font-weight:300">"우리 말티즈 피부 트러블이 싹 사라졌어요. 향도 없고 거품도 너무 풍부해요!"</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:32px;height:32px;border-radius:50%;background:#fff4e0;display:flex;align-items:center;justify-content:center;font-size:14px">🐶</div>
+          <div style="font-size:11px;color:rgba(37,35,32,.38);font-weight:500">말티즈 집사 · 서울</div>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:16px;padding:32px;border:1px solid rgba(37,35,32,.06)">
+        <div style="font-size:14px;color:#f0a030;margin-bottom:14px;letter-spacing:.04em">★★★★★</div>
+        <p style="font-size:13px;line-height:1.9;color:rgba(37,35,32,.62);margin:0 0 20px;font-weight:300">"패키지가 너무 예뻐서 선물로 샀다가 직접 써보고 완전 반해버렸어요."</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:32px;height:32px;border-radius:50%;background:#fff4e0;display:flex;align-items:center;justify-content:center;font-size:14px">🐾</div>
+          <div style="font-size:11px;color:rgba(37,35,32,.38);font-weight:500">포메라니안 집사 · 부산</div>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:16px;padding:32px;border:1px solid rgba(37,35,32,.06)">
+        <div style="font-size:14px;color:#f0a030;margin-bottom:14px;letter-spacing:.04em">★★★★★</div>
+        <p style="font-size:13px;line-height:1.9;color:rgba(37,35,32,.62);margin:0 0 20px;font-weight:300">"씻고 나서 털이 부드러워진 게 확실히 느껴져요. 다음에도 또 살 거예요!"</p>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:32px;height:32px;border-radius:50%;background:#fff4e0;display:flex;align-items:center;justify-content:center;font-size:14px">🐕</div>
+          <div style="font-size:11px;color:rgba(37,35,32,.38);font-weight:500">골든리트리버 집사 · 인천</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="section-pad" style="background:#252320;padding-top:68px;padding-bottom:36px;padding-left:60px;padding-right:60px">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="footer-row" style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:44px;gap:40px">
+      <div>
+        <img src="uploads/로고_final.png" alt="멍멍앤코" style="height:52px;width:auto;margin-bottom:14px">
+        <p style="font-size:13px;line-height:1.85;color:rgba(232,201,154,.35);font-weight:300;margin:0;max-width:200px">강아지와 함께하는 모든 날을 특별하게</p>
+      </div>
+      <div style="display:flex;gap:60px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:10px;letter-spacing:.2em;font-weight:700;color:rgba(232,201,154,.6);margin-bottom:16px">BRAND</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <a href="#story" style="font-size:13px;color:rgba(232,201,154,.35);font-weight:300">브랜드 스토리</a>
+            <a href="#product" style="font-size:13px;color:rgba(232,201,154,.35);font-weight:300">제품 소개</a>
+            <a href="#purchase" style="font-size:13px;color:rgba(232,201,154,.35);font-weight:300">구매하기</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10px;letter-spacing:.2em;font-weight:700;color:rgba(232,201,154,.6);margin-bottom:16px">SUPPORT</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:13px;color:rgba(232,201,154,.35);font-weight:300">교환·환불 안내</span>
+            <span style="font-size:13px;color:rgba(232,201,154,.35);font-weight:300">배송 안내</span>
+            <span style="font-size:13px;color:rgba(232,201,154,.35);font-weight:300">카카오 문의</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(232,201,154,.08);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <span style="font-size:11px;color:rgba(232,201,154,.2);font-weight:300">© 2024 멍멍앤코. All rights reserved.</span>
+      <span style="font-size:11px;color:rgba(232,201,154,.2);font-weight:300;letter-spacing:.1em">Every Day is Special</span>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scrolled: false, qty: 1, cartAdded: false };
+
+  componentDidMount() {
+    this._onScroll = () => this.setState({ scrolled: window.scrollY > 56 });
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+
+    this._io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'none';
+          this._io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    setTimeout(() => {
+      document.querySelectorAll('[data-reveal]').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(24px)';
+        el.style.transition = 'opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1)';
+        this._io.observe(el);
+      });
+    }, 100);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    this._io && this._io.disconnect();
+  }
+
+  renderVals() {
+    const { scrolled, qty, cartAdded } = this.state;
+    return {
+      qty,
+      totalPrice: `₩${(qty * 28000).toLocaleString()}`,
+      navStyle: {
+        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
+        padding: '16px 60px',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        background: scrolled ? 'rgba(255,255,255,.96)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(16px)' : 'none',
+        WebkitBackdropFilter: scrolled ? 'blur(16px)' : 'none',
+        borderBottom: scrolled ? '1px solid rgba(37,35,32,.07)' : 'none',
+        transition: 'background .35s, border .35s',
+      },
+      btnText: cartAdded ? '✓ 장바구니 담김' : '지금 구매하기',
+      btnBg: cartAdded ? '#5a9e6e' : '#f0a030',
+      incQty: () => this.setState(s => ({ qty: Math.min(s.qty + 1, 99) })),
+      decQty: () => this.setState(s => ({ qty: Math.max(s.qty - 1, 1) })),
+      addToCart: () => {
+        if (this.state.cartAdded) return;
+        this.setState({ cartAdded: true });
+        setTimeout(() => this.setState({ cartAdded: false }), 2800);
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
